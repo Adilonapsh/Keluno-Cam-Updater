@@ -5,10 +5,78 @@ All notable changes to Keluno Cam are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/) for release versions.
 
+## 1.6.0 - 2026-12-31
+
+### Added
+
+- **Ghost Reference** overlay in Studio: pick a single framing reference from the gallery as a
+  photo, or choose a gallery video and freeze one frame with a lightweight scrub picker. The
+  video is decoded only while the picker is open, one downscaled still is saved, and the retriever
+  is released on close. Choosing a new source replaces the existing ghost.
+- Ghost controls inside the Framing Guides sheet (opened from the Studio header): opacity, scale,
+  rotation, fit / fill, horizontal flip, reset transform, transform lock (unlock to drag, pinch
+  and rotate directly on the preview), show/hide and remove. While LIVE or REC a Ghost On/Off
+  toggle stays on the preview.
+- The ghost image and its settings persist locally across restarts and are hidden automatically
+  whenever the preview is hidden. The overlay is preview-only and never enters the stream,
+  recordings, LUT or custom overlays.
+
+## 1.5.0 - 2026-12-30
+
+### Added
+
+- **Streaming Reliability** settings page: toggle auto reconnect, tune retry attempts (1-60),
+  delay between retries (1-15 s), the resulting retry window, and the RTMP connect timeout
+  (3-60 s). SRT / SRTLA keep their per-target socket timeout. A connection preflight now warns
+  before going live without a network and blocks starting a broadcast when no active network
+  exists; authentication errors still never retry.
+- **Recording Settings** page: separate recording encoder toggle with resolution and bitrate,
+  gallery save location with a configurable folder inside Movies (default `Movies/KelunoCam`),
+  free-space and estimated recording time readout, low-storage warnings, a 100 MB minimum
+  free-space guard before recording starts, a shortcut to open recordings, and auto-delete
+  retention (Off / 7 / 14 / 30 / 60 / 90 days) that prunes old `KelunoCam_*.mp4` clips from the
+  current folder after each saved recording or on demand.
+- **Network & Bonding** settings page: live active link, internet availability, local IPv4
+  addresses, bonding mode and discovered links, a global transport preference (Automatic,
+  Wi-Fi only, Mobile data only) that overrides per-destination network modes and SRTLA link
+  weights, plus a mobile-data video bitrate cap (Off or 500-12000 kbps) applied when streaming
+  over cellular.
+- **Presets & Profiles** settings page: save up to 12 named snapshots of the current encoder,
+  audio, overlay, HUD, automation and recording preferences; apply, rename or delete them.
+  Applying is blocked while live. Profiles are included in local Export / Import and Keluno
+  Cloud settings sync.
+- **Diagnostics & Support** settings page: device / encoder / stream summary, one-tap plain-text
+  support report export (device info, permissions, current settings, masked destinations and
+  recent logs, never stream keys or SRT passphrases), buffered log count with Clear Logs,
+  permission status shortcuts to Android app settings, and a confirmed Reset All Settings action.
+- **Appearance & Language** settings page: theme selection (Auto following the system, Light, and
+  Dark; default Dark) plus English / Bahasa Indonesia switching for the Settings menu, the new
+  preference pages and bottom navigation. Light theme covers Settings, Destinations, Encoder,
+  Connection, Overlays & HUD and the Studio chrome (pills, dock, sidebars, logs, dialogs, chat
+  and event feeds), while the camera preview, LUT and overlay-editing workspaces stay dark for
+  an accurate preview backdrop.
+- **About Keluno Cam** settings page: version info, Privacy Policy, Terms of Service, open-source
+  license notices, Help & FAQ and Support & Contact links.
+- Settings backups and Keluno Cloud sync now carry a schema v3 snapshot with reliability,
+  network, recording, profiles, language and theme. Older v1/v2 backups still import with
+  defaults.
+
+### Fixed
+
+- Stream reconnect now uses the configured retry budget and delay instead of hardcoded values,
+  respects the auto-reconnect toggle, and keeps a small in-memory log buffer for diagnostics even
+  when the on-screen log panel is off.
+
 ## 1.4.3 - 2026-12-30
 
 ### Added
 
+- **Login with Keluno** on the Connection page: opens the Keluno website login/pairing page in the
+  browser, lets the signed-in Keluno account approve the phone, then automatically saves the
+  account's private key and connects realtime chat, OBS relay, and Keluno Cloud settings sync. The
+  page shows the linked account with a Logout action, and manual private-key entry still works.
+  The private key is delivered once through a short-lived pairing request and never appears in the
+  login URL.
 - Keluno Cloud settings sync in Settings: **Upload to Keluno Cloud** backs up the current settings
   snapshot (encoder, overlays, HUD, custom overlays, destinations, automation) to the signed-in
   Keluno account using the private key from Connection, and **Download from Keluno Cloud** fetches
@@ -26,6 +94,23 @@ uses [Semantic Versioning](https://semver.org/) for release versions.
 - OBS **LIVE** and **REC** indicators in the OBS scene section header and program preview. Status
   follows OBS `GetStreamStatus` / `GetRecordStatus` and `StreamStateChanged` / `RecordStateChanged`
   events, and clears when OBS goes offline.
+
+### Changed
+
+- Settings is now a full page instead of a bottom sheet. The Settings home groups categories, and
+  each category opens its own page: Camera Lenses & Sensors, Encoder & Video, Color & LUTs, Stream
+  Targets, Connection, Overlays & HUD, Custom Overlays, Photoolex Light Control, Preview & Power,
+  Automation, Backup & Transfer, and Updates. Export/Import, Keluno Cloud sync, lens selection and
+  the update dialog keep their behaviour without any drawer or bottom sheet. The custom overlay
+  manager also opens as its own page from the studio dock and Overlays & HUD page.
+- The Add / Edit Stream Destination form is now a full page instead of a bottom sheet, so tapping
+  outside the form no longer dismisses it or resets everything typed. Back and Cancel explicitly
+  return to the destination list.
+- SRT destinations now have an expandable **SRT Advanced Options** section with AES key length
+  (AES-128 / AES-192 / AES-256, sent as `pbkeylen`), latency buffer, stream ID, passphrase, and a
+  configurable connect/handshake socket timeout (3–60 seconds). These options also apply to the
+  loopback publisher used by SRTLA and are included in settings backups and Keluno Cloud sync.
+  Invalid passphrases now block saving instead of failing only when going live.
 
 ### Fixed
 

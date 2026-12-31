@@ -5,6 +5,22 @@ All notable changes to Keluno Cam are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/) for release versions.
 
+## 1.7.0 - 2027-01-01
+
+### Added
+
+- **View Counter** floating overlay panel in Studio: shows the total live viewers inline with an
+  eye icon, followed by each platform's icon and count from TikTok (`tiktok-roomUser`) and
+  Streamer.bot (`sb-viewers` for YouTube, Twitch and Kick). The panel supports drag, resize,
+  position lock, shared panel transparency, reset layout and reset counts, with its own toggle
+  and lock controls in Overlays & HUD.
+
+### Fixed
+
+- Floating chat and event panels keep auto-scrolling after the 80-row cap, pause while scrolled
+  up, and automatically resume following new rows once scrolled back to the bottom instead of
+  requiring manual scrolling for each new message.
+
 ## 1.6.1 - 2026-12-31
 
 ### Changed

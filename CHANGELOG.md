@@ -5,6 +5,14 @@ All notable changes to Keluno Cam are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/) for release versions.
 
+## 1.6.1 - 2026-12-31
+
+### Changed
+
+- The Update Available dialog now renders release notes as Markdown: headings, paragraphs,
+  bold / italic / strikethrough, inline code, fenced code blocks, bullet and numbered lists,
+  block quotes, horizontal rules and clickable links. Unknown syntax stays visible as plain text.
+
 ## 1.6.0 - 2026-12-31
 
 ### Added
